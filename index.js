@@ -46,7 +46,13 @@ const COLUMNS =
 [
     new Column({
         field: 'name', label: 'Map Name', width: 26,
-        cell: m => `<strong><a href="#map/${encodeURIComponent(m.name)}">${escapeHtml(m.name)}</a></strong>`
+        cell: m => {
+            const href = '#map/' + encodeURIComponent(m.name);
+            const thumb = (m.screenshots && m.screenshots.length)
+                ? '<a href="' + href + '"><img src="' + escapeHtml(m.screenshots[0]) + '" alt="' + escapeHtml(m.name) + '" class="map-thumb" loading="lazy"></a>'
+                : '';
+            return '' + thumb + '<strong><a href="' + href + '">' + escapeHtml(m.name) + '</a></strong>';
+        }
     }),
     new Column({
         field: 'author', label: 'Author', width: 15,
@@ -352,7 +358,7 @@ function setupSortUI()
     style.id = 'sortStyles';
     style.textContent =
         '#listView table { table-layout: fixed; }' +
-        '#listView .bsp-col { max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }';
+        '#listView .bsp-col { max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }';
     document.head.appendChild(style);
 
     const tables = document.querySelectorAll('#listView table');
